@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Оқу режимі — кітаптық кең қаріп өлшемі мен жол аралығы */
+html.reading-mode body {
+  font-size: 18px;
+}
+
+html.reading-mode .reading-prose {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.85;
+  max-width: 68ch;
+}
+
+/* Таныстырылым режимі — сынып тақтасына арналған айқын көрініс */
+html.presentation-mode .non-essential-chrome {
+  display: none !important;
+}
+
+html.presentation-mode .presentation-scale {
+  font-size: 1.125rem;
+}
+
+/* Қошқар мүйіз оюының нәзік өрнегі */
+.kazakh-ornament-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(201, 164, 92, 0.14) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Баспа / сертификат шығару кезінде артық элементтерді жасыру */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #certificate-printable, #certificate-printable * {
+    visibility: visible;
+  }
+  #certificate-printable {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #F7F3EA !important;
+    color: #171923 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
